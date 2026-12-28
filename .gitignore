@@ -1,0 +1,21 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+instance/
+
+# Configuración privada y local
+.env.*
+!.env.example
+.venv/
+venv/
+.vscode/
+.idea/
+*.log
+*.dump
+*.backup
+.DS_Store
+Thumbs.db
+.coverage
+htmlcov/

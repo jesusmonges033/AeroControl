@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">VISIÓN GENERAL</p><h1>Centro de operaciones</h1><p class="muted">Su flota, sus vuelos y su equipo, conectados.</p></div>{% if can_write %}<a class="btn btn-primary" href="{{ url_for('main.edit',module='vuelos') }}">＋ Programar vuelo</a>{% endif %}</div>
+<section class="ops-banner"><div><span class="banner-label">AEROCONTROL / OPERACIONES</span><h2>Listos para el próximo destino.</h2><p>Planifique cada vuelo con información actualizada de su operación.</p></div><span class="banner-plane" aria-hidden="true">✈</span></section>
+<div class="stats-grid">{% for label,value in stats %}<section class="stat-card"><span class="stat-label">{{ label }}</span><div class="stat-value">{{ value }}</div><small>Actualizado al consultar</small></section>{% endfor %}</div>
+<section class="panel"><div class="panel-heading"><div><h2>Últimos vuelos registrados</h2><p class="muted">Seguimiento de la actividad de la empresa</p></div><a class="table-link" href="{{ url_for('main.listing',module='vuelos') }}">Ver todos →</a></div>{% include '_flights.html' %}</section>
+<div class="quick-links">{% for code,text in [('aeronaves','Consultar flota'),('pilotos','Ver tripulación'),('aeropuertos','Explorar destinos')] %}<a href="{{ url_for('main.listing',module=code) }}"><strong>{{ text }}</strong><span>Ir a {{ catalog[code].title|lower }} →</span></a>{% endfor %}</div>
+{% endblock %}
